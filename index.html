@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Happy Birthday!</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Dancing+Script:wght@400;500;600;700&family=Great+Vibes&family=Sacramento&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Crimson Text', serif;
+      background: linear-gradient(to right, #fbc2eb, #a6c1ee);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Single corner image - improved placement and occupancy */
+    .corner-image {
+      position: fixed;
+      top: 30px;
+      right: 30px;
+      width: 220px;
+      height: auto;
+      transform: rotate(-15deg);
+      object-fit: contain;
+      z-index: 4;
+      opacity: 1;
+      pointer-events: none;
+      border-radius: 15px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    /* Second corner image - diagonal placement */
+    .corner-image-2 {
+      position: fixed;
+      bottom: 30px;
+      left: 30px;
+      width: 220px;
+      height: 280px;
+      transform: rotate(-15deg);
+      object-fit: cover;
+      z-index: 4;
+      opacity: 1;
+      pointer-events: none;
+      border-radius: 15px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    .card {
+      background-color: white;
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+      text-align: center;
+      max-width: 900px;
+      width: 95%;
+      animation: fadeIn 2s ease forwards;
+      position: relative;
+      z-index: 3;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    h1 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 3.5em;
+      margin-bottom: 10px;
+      background: linear-gradient(135deg, #ff6b6b, #ff8e8e, #ffb3b3);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-shadow: 2px 2px 4px rgba(255, 107, 107, 0.3);
+      animation: glow 3s ease-in-out infinite alternate;
+    }
+
+    @keyframes glow {
+      from { filter: drop-shadow(0 0 5px rgba(255, 107, 107, 0.4)); }
+      to { filter: drop-shadow(0 0 15px rgba(255, 107, 107, 0.8)); }
+    }
+
+    p {
+      font-size: 1.3em;
+      color: #2c3e50;
+      margin: 25px 0;
+      line-height: 1.7;
+      letter-spacing: 0.3px;
+      text-align: left;
+      position: relative;
+    }
+
+    p::before {
+      content: '"';
+      font-family: 'Great Vibes', cursive;
+      font-size: 4em;
+      color: rgba(255, 107, 107, 0.2);
+      position: absolute;
+      top: -20px;
+      left: -15px;
+      line-height: 1;
+    }
+
+    p::after {
+      content: '"';
+      font-family: 'Great Vibes', cursive;
+      font-size: 4em;
+      color: rgba(255, 107, 107, 0.2);
+      position: absolute;
+      bottom: -30px;
+      right: 10px;
+      line-height: 1;
+    }
+
+    .highlight {
+      background: linear-gradient(120deg, rgba(255, 107, 107, 0.1) 0%, rgba(255, 107, 107, 0.3) 100%);
+      padding: 2px 4px;
+      border-radius: 3px;
+      font-style: italic;
+      font-weight: 600;
+    }
+
+    button {
+      margin-top: 35px;
+      padding: 22px 40px;
+      font-size: 1.3em;
+      font-family: 'Crimson Text', serif;
+      font-weight: 600;
+      border: none;
+      border-radius: 25px;
+      background: linear-gradient(135deg, #ff6f61, #ff8a80);
+      color: white;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 8px 20px rgba(255, 111, 97, 0.3);
+      position: relative;
+      overflow: hidden;
+    }
+
+    button:hover {
+      background: linear-gradient(135deg, #e65c50, #ff6f61);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 25px rgba(255, 111, 97, 0.4);
+    }
+
+    button::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      transition: width 0.6s, height 0.6s;
+    }
+
+    button:hover::before {
+      width: 300px;
+      height: 300px;
+    }
+
+    #surpriseText {
+      margin-top: 30px;
+      font-size: 1.4em;
+      color: #ff4081;
+      display: none;
+      animation: pop 0.5s ease-in-out;
+    }
+
+    @keyframes pop {
+      0% { transform: scale(0); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .confetti {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      background: #f4d03f;
+      opacity: 0.8;
+      animation: fall 4s linear infinite;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(-100px) rotate(0); }
+      100% { transform: translateY(100vh) rotate(360deg); }
+    }
+
+    @media (max-width: 600px) {
+      h1 {
+        font-size: 2em;
+      }
+      p, button {
+        font-size: 1em;
+      }
+      .corner-image {
+        width: 130px;
+        transform: rotate(-12deg);
+        top: 15px;
+        right: 15px;
+      }
+      .corner-image-2 {
+        width: 130px;
+        height: 170px;
+        transform: rotate(-12deg);
+        bottom: 15px;
+        left: 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h1>🎉Happy Birthday! 🎂</h1>
+    <p>Happy Birthday to you, the one who <span class="highlight">already knows how close she is to my heart</span>. You've been there for a while now, and truth is, it's not just about love or liking you, <span class="highlight">it's deeper than that</span>. You've become my comfort, my favourite person to talk to, and honestly, just the thought of you makes everything feel lighter. <span class="highlight">You matter to me more than I've ever been able to explain</span>. And today, I just hope you feel it, even for a second, how much you mean to me. 💛 You've always been <span class="highlight">more than just special</span>, you're the calm in the chaos, the one who makes normal days feel like something more. The way you look, the way you smile, the way you exist… <span class="highlight">it gets to me, every single time</span>. Happy Birthday to the girl who makes hearts feel at home. ❤️ Everything about you deserves to be celebrated, the way you talk, the way you laugh, the way your eyes light up when you care. Even the tiniest things you do, you probably don't even notice them, but I do. <span class="highlight">And they stay with me</span>. You didn't just steal my heart, <span class="highlight">you became a part of it</span>. Happy Birthday to you, the girl who already knows she's mine, and still somehow <span class="highlight">makes me fall a little more every day</span>. ❤️</p>
+    <a href="gate.html"><button>Click for a Surprise 🎁</button></a>
+  </div>
+
+  <!-- Corner decoration images -->
+  <img src="3.jpeg" alt="Corner Decoration" class="corner-image">
+  <img src="1.jpeg" alt="Corner Decoration 2" class="corner-image-2">
+  <script>
+    function showSurprise() {
+      const surprise = document.getElementById('surpriseText');
+      surprise.style.display = 'block';
+      document.getElementById('birthdaySong').play();
+      launchConfetti();
+    }
+
+    function launchConfetti() {
+      for (let i = 0; i < 120; i++) {
+        const confetti = document.createElement('div');
+        confetti.classList.add('confetti');
+        confetti.style.left = Math.random() * 100 + 'vw';
+        confetti.style.backgroundColor = randomColor();
+        confetti.style.animationDuration = (Math.random() * 3 + 2) + 's';
+        document.body.appendChild(confetti);
+        setTimeout(() => confetti.remove(), 4000);
+      }
+    }
+
+    function randomColor() {
+      const colors = ['#ff6f61', '#f4d03f', '#85c1e9', '#a3e4d7', '#f5b7b1', '#d291bc'];
+      return colors[Math.floor(Math.random() * colors.length)];
+    }
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catch the Hearts ❤️</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@400;600&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+* {
+margin: 0; padding: 0; box-sizing: border-box;
+}
+body {
+min-height: 100vh;
+overflow-x: hidden;
+font-family: 'Montserrat', sans-serif;
+background: linear-gradient(135deg, #b0848c, #d7b1b4);
+color: #532b3b;
+display: flex;
+justify-content: center;
+align-items: center;
+padding: 40px 0;
+user-select: none;
+-webkit-font-smoothing: antialiased;
+-moz-osx-font-smoothing: grayscale;
+position: relative;
+}
+
+/* Tilted photos in corners - purely decorative */
+.corner-photo {
+position: fixed;
+max-width: 240px;
+max-height: 300px;
+width: auto;
+height: auto;
+border-radius: 12px;
+box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+z-index: 0; /* Behind game elements to avoid overlap */
+pointer-events: none;
+border: 6px solid white;
+}
+
+.corner-photo.bottom-left {
+bottom: 20px;
+left: 20px;
+transform: rotate(-12deg);
+transform-origin: bottom left; /* Rotate around bottom-left corner */
+}
+
+.corner-photo.bottom-right {
+bottom: 20px;
+right: 20px;
+transform: rotate(8deg);
+transform-origin: bottom right; /* Rotate around bottom-right corner */
+}
+
+#backBtn {
+position: fixed;
+top: 20px;
+left: 20px;
+background: #c75a78;
+border: none;
+color: white;
+font-weight: 700;
+font-size: 1.2rem;
+cursor: pointer;
+user-select: none;
+font-family: 'Montserrat', sans-serif;
+display: flex;
+align-items: center;
+gap: 6px;
+padding: 8px 16px;
+border-radius: 24px;
+box-shadow: 0 4px 10px rgba(199, 90, 120, 0.7);
+z-index: 9999;
+transition: background-color 0.3s ease;
+}
+#backBtn:hover {
+background: #d46c83;
+}
+#surpriseBtn {
+position: fixed;
+top: 20px;
+right: 20px;
+background: linear-gradient(45deg, #a55b72, #e6a1ac);
+border: none;
+color: white;
+font-weight: 700;
+font-size: 1.1rem;
+cursor: pointer;
+user-select: none;
+font-family: 'Montserrat', sans-serif;
+display: flex;
+align-items: center;
+gap: 6px;
+padding: 6px 14px;
+border-radius: 40px;
+box-shadow: 0 9px 22px rgba(165, 91, 114, 0.6);
+z-index: 9999;
+transition: all 0.3s ease;
+}
+#surpriseBtn:hover {
+box-shadow: 0 13px 36px rgba(165, 91, 114, 0.95);
+transform: translateY(-3px);
+}
+#container {
+display: flex;
+width: 1000px;
+max-width: 95vw;
+gap: 40px;
+align-items: center;
+justify-content: center;
+}
+#leftMessages, #rightMessages {
+display: flex;
+flex-wrap: wrap;
+gap: 12px;
+max-width: 220px;
+height: auto;
+align-content: flex-start;
+justify-content: flex-start;
+overflow: visible;
+padding: 4px;
+}
+#leftMessages {
+flex-direction: row;
+justify-content: flex-start;
+}
+#rightMessages {
+flex-direction: row;
+justify-content: flex-start;
+}
+#leftPanel {
+position: relative;
+width: 380px;
+height: 600px;
+background: #f7e7e9;
+border-radius: 36px;
+box-shadow: 0 12px 32px rgba(99, 51, 62, 0.25);
+padding: 30px 25px 45px 25px;
+display: flex;
+flex-direction: column;
+align-items: center;
+flex-shrink: 0;
+}
+h1 {
+font-family: 'Great Vibes', cursive;
+font-size: 3.8rem;
+font-weight: 400;
+color: #904a5f;
+margin-bottom: 28px;
+text-shadow: 0 3px 8px rgba(144, 74, 95, 0.6);
+letter-spacing: 0.06em;
+}
+#gameArea {
+position: relative;
+flex-grow: 1;
+width: 100%;
+border-radius: 28px;
+background: #fce9ec;
+box-shadow:
+inset 0 0 55px #dda8af,
+0 8px 25px rgba(144, 74, 95, 0.28);
+overflow: hidden;
+}
+.heart {
+position: absolute;
+font-size: 30px;
+cursor: pointer;
+user-select: none;
+color: #c75a78;
+filter: drop-shadow(0 0 7px rgba(199, 90, 120, 0.8));
+transition: transform 0.4s ease, opacity 0.4s ease;
+will-change: transform, opacity;
+}
+.heart:hover {
+transform: scale(1.5) rotate(14deg);
+filter: drop-shadow(0 0 15px rgba(199, 90, 120, 1));
+}
+#controls {
+margin-top: 26px;
+width: 100%;
+display: flex;
+flex-direction: column;
+align-items: center;
+gap: 16px;
+}
+#startBtn {
+width: 100%;
+background: linear-gradient(45deg, #a55b72, #e6a1ac);
+border: none;
+border-radius: 40px;
+color: white;
+font-weight: 600;
+font-size: 1.4rem;
+padding: 16px 0;
+cursor: pointer;
+box-shadow: 0 9px 22px rgba(165, 91, 114, 0.6);
+transition: all 0.3s ease;
+user-select: none;
+}
+#startBtn:hover:not(:disabled) {
+box-shadow: 0 13px 36px rgba(165, 91, 114, 0.95);
+transform: translateY(-3px);
+}
+#startBtn:disabled {
+cursor: not-allowed;
+opacity: 0.65;
+box-shadow: none;
+transform: none;
+}
+#scoreBoard {
+color: #9d6a78;
+font-weight: 600;
+font-size: 1.2rem;
+letter-spacing: 0.7px;
+text-shadow: 0 0 8px #d3aeb3;
+font-family: 'Great Vibes', cursive;
+}
+.message {
+font-family: 'Poppins', sans-serif;
+font-weight: 500;
+font-size: 1.05rem;
+color: #4a2234;
+padding: 14px 18px;
+background: linear-gradient(135deg, #fdf7f8, #f9eff1);
+border-radius: 22px;
+box-shadow: 
+0 6px 20px rgba(157, 106, 120, 0.25),
+0 2px 6px rgba(199, 90, 120, 0.15),
+inset 0 1px 0 rgba(255, 255, 255, 0.8);
+border: 1px solid rgba(199, 90, 120, 0.15);
+line-height: 1.45;
+user-select: none;
+word-wrap: break-word;
+opacity: 0;
+animation-duration: 0.6s;
+animation-fill-mode: forwards;
+max-width: 220px;
+white-space: normal;
+overflow: visible;
+text-overflow: unset;
+position: relative;
+}
+.message::before {
+content: '';
+position: absolute;
+top: 0;
+left: 0;
+right: 0;
+bottom: 0;
+background: linear-gradient(135deg, rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0.1));
+border-radius: 22px;
+pointer-events: none;
+}
+.message.left {
+animation-name: slideFadeInLeft;
+align-self: center;
+}
+.message.right {
+animation-name: slideFadeInRight;
+align-self: center;
+}
+@keyframes slideFadeInLeft {
+from {
+opacity: 0;
+transform: translateX(-20px);
+}
+to {
+opacity: 1;
+transform: translateX(0);
+}
+}
+@keyframes slideFadeInRight {
+from {
+opacity: 0;
+transform: translateX(20px);
+}
+to {
+opacity: 1;
+transform: translateX(0);
+}
+}
+.confetti-piece {
+position: absolute;
+width: 7px;
+height: 11px;
+background-color: #c75a78;
+opacity: 0.85;
+border-radius: 2px;
+animation: confetti-fall linear forwards;
+filter: drop-shadow(0 0 5px #c75a78);
+}
+@keyframes confetti-fall {
+0% {
+transform: translateY(0) rotate(0deg);
+opacity: 0.85;
+}
+100% {
+transform: translateY(100vh) rotate(360deg);
+opacity: 0;
+}
+}
+#modalOverlay {
+position: fixed;
+top: 0; left: 0;
+width: 100vw;
+height: 100vh;
+background: rgba(83, 43, 59, 0.75);
+display: none;
+justify-content: center;
+align-items: center;
+z-index: 10000;
+}
+#modalBox {
+background: #f7e7e9;
+border-radius: 32px;
+box-shadow: 0 12px 32px rgba(99, 51, 62, 0.35);
+max-width: 360px;
+width: 90%;
+padding: 28px 24px 36px 24px;
+text-align: center;
+color: #532b3b;
+font-family: 'Montserrat', sans-serif;
+}
+#modalBox h2 {
+font-family: 'Great Vibes', cursive;
+font-size: 2.6rem;
+margin-bottom: 16px;
+color: #904a5f;
+text-shadow: 0 3px 8px rgba(144, 74, 95, 0.6);
+}
+#modalBox p {
+font-size: 1.15rem;
+line-height: 1.5;
+margin-bottom: 28px;
+font-weight: 500;
+}
+#modalCloseBtn {
+background: linear-gradient(45deg, #a55b72, #e6a1ac);
+border: none;
+color: white;
+font-weight: 600;
+font-size: 1.2rem;
+padding: 12px 30px;
+border-radius: 40px;
+cursor: pointer;
+box-shadow: 0 9px 22px rgba(165, 91, 114, 0.6);
+transition: all 0.3s ease;
+user-select: none;
+}
+#modalCloseBtn:hover {
+box-shadow: 0 13px 36px rgba(165, 91, 114, 0.95);
+transform: translateY(-3px);
+}
+</style>
+</head>
+<body>
+<button id="backBtn">&#8592; Back</button>
+<button id="surpriseBtn">See Your Surprise 🎁</button>
+
+<!-- Corner photos - adjust to image size naturally -->
+<img src="5.jpeg" alt="" class="corner-photo bottom-left">
+<img src="4.jpeg" alt="" class="corner-photo bottom-right">
+
+<div id="container">
+<div id="leftMessages"></div>
+<div id="leftPanel">
+<h1>Catch the Hearts ❤️</h1>
+<div id="gameArea"></div>
+<div id="controls">
+<button id="startBtn">Start Game</button>
+<div id="scoreBoard">Score: 0 / 10</div>
+</div>
+</div>
+<div id="rightMessages"></div>
+</div>
+<div id="modalOverlay">
+<div id="modalBox">
+<h2>Almost There!</h2>
+<p>Catch all the hearts to unlock your surprise! Keep going — you're doing great!</p>
+<button id="modalCloseBtn">Got it</button>
+</div>
+</div>
+<script>
+const gameArea = document.getElementById('gameArea');
+const leftMessages = document.getElementById('leftMessages');
+const rightMessages = document.getElementById('rightMessages');
+const startBtn = document.getElementById('startBtn');
+const scoreBoard = document.getElementById('scoreBoard');
+const backBtn = document.getElementById('backBtn');
+const surpriseBtn = document.getElementById('surpriseBtn');
+const modalOverlay = document.getElementById('modalOverlay');
+const modalCloseBtn = document.getElementById('modalCloseBtn');
+const messages = [
+"It's your day, and I just want you to feel how much you mean to me.❤️",
+"You're someone I'd go out of my way for, no matter what☺️",
+"Nothing compares to the place you have in my life.✨",
+"Everything here is just to see that smile on your face🤍",
+"You make things feel calmer and better just by being around♥️",
+"I hope you never doubt how important you are to me💗",
+"If I could give you the best of everything, I honestly would🩵",
+"You're not just in my thoughts today, you're in everything I do💖",
+"I hope this makes you feel even a little of what you make me feel🥰",
+"I'll always wish for your heart, mind, and soul to be untouched by anything that could harm you🫶🏻"
+];
+let hearts = [];
+let spawnInterval;
+let score = 0;
+const totalHearts = messages.length;
+let gameStarted = false;
+let messageSideToggle = true;
+function createHeart() {
+const heart = document.createElement('div');
+heart.classList.add('heart');
+heart.textContent = '❤️';
+const maxLeft = gameArea.clientWidth - 30;
+heart.style.left = Math.random() * maxLeft + 'px';
+heart.style.top = gameArea.clientHeight + 30 + 'px';
+gameArea.appendChild(heart);
+const duration = 4500 + Math.random() * 2500;
+const startTime = performance.now();
+function animate(time) {
+const elapsed = time - startTime;
+const progress = elapsed / duration;
+if (progress < 1) {
+const newY = gameArea.clientHeight + 30 - progress * (gameArea.clientHeight + 60);
+heart.style.top = newY + 'px';
+requestAnimationFrame(animate);
+} else {
+heart.remove();
+hearts = hearts.filter(h => h !== heart);
+}
+}
+requestAnimationFrame(animate);
+heart.addEventListener('click', () => {
+if (!gameStarted) return;
+heart.style.transition = 'transform 0.6s ease, opacity 0.6s ease';
+heart.style.opacity = '0';
+heart.style.transform = 'scale(0.1) rotate(15deg)';
+setTimeout(() => {
+heart.remove();
+hearts = hearts.filter(h => h !== heart);
+}, 600);
+score++;
+updateScore();
+showMessage(messages[score - 1]);
+if (score >= totalHearts) {
+endGame();
+}
+});
+hearts.push(heart);
+}
+function spawnHearts() {
+if (!gameStarted) return;
+if (hearts.length < 3) {
+createHeart();
+}
+}
+function updateScore() {
+scoreBoard.textContent = `Score: ${score} / ${totalHearts}`;
+}
+function showMessage(text) {
+const msg = document.createElement('div');
+msg.classList.add('message');
+if (messageSideToggle) {
+msg.classList.add('left');
+leftMessages.appendChild(msg);
+} else {
+msg.classList.add('right');
+rightMessages.appendChild(msg);
+}
+msg.textContent = text;
+messageSideToggle = !messageSideToggle;
+}
+function startGame() {
+if (gameStarted) return;
+score = 0;
+updateScore();
+gameStarted = true;
+startBtn.disabled = true;
+startBtn.style.cursor = 'not-allowed';
+leftMessages.innerHTML = '';
+rightMessages.innerHTML = '';
+showMessage("Catch the hearts to reveal your special birthday messages!");
+hearts.forEach(h => h.remove());
+hearts = [];
+spawnInterval = setInterval(spawnHearts, 900);
+}
+function endGame() {
+gameStarted = false;
+clearInterval(spawnInterval);
+showMessage("You've caught all the hearts! Hope your day feels as special as you are ❤️");
+startBtn.disabled = false;
+startBtn.style.cursor = 'pointer';
+startBtn.textContent = "Play Again";
+celebrate();
+}
+function createConfettiPiece() {
+const confetti = document.createElement('div');
+confetti.classList.add('confetti-piece');
+confetti.style.left = Math.random() * window.innerWidth + 'px';
+confetti.style.top = '-20px';
+confetti.style.backgroundColor = `hsl(${Math.random() * 360}, 60%, 75%)`;
+confetti.style.animationDuration = 3500 + Math.random() * 2500 + 'ms';
+confetti.style.animationDelay = Math.random() * 1000 + 'ms';
+document.body.appendChild(confetti);
+setTimeout(() => confetti.remove(), 6000);
+}
+function celebrate() {
+for (let i = 0; i < 40; i++) {
+setTimeout(createConfettiPiece, i * 80);
+}
+}
+startBtn.addEventListener('click', startGame);
+backBtn.addEventListener('click', () => {
+window.location.href = 'index.html';
+});
+surpriseBtn.addEventListener('click', () => {
+if (score < totalHearts) {
+modalOverlay.style.display = 'flex';
+modalCloseBtn.focus();
+} else {
+window.location.href = 'surprise1.html';
+}
+});
+modalCloseBtn.addEventListener('click', () => {
+modalOverlay.style.display = 'none';
+surpriseBtn.focus();
+});
+window.addEventListener('keydown', (e) => {
+if (e.key === 'Escape' && modalOverlay.style.display === 'flex') {
+modalOverlay.style.display = 'none';
+surpriseBtn.focus();
+}
+});
+</script>
+</body>
+</html>
